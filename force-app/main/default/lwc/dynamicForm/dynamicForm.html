@@ -1,0 +1,30 @@
+<template>
+    <lightning-card title="Employee Form">
+
+        <div class="slds-p-around_medium">
+
+            <lightning-combobox
+                label="Employee Type"
+                value={employeeType}
+                options={employeeTypeOptions}
+                onchange={handleTypeChange}>
+            </lightning-combobox>
+
+            <template if:true={showDeveloperField}>
+                <lightning-input
+                    label="Programming Language"
+                    value={programmingLanguage}>
+                </lightning-input>
+            </template>
+
+            <template if:true={showManagerField}>
+                <lightning-input
+                    label="Team Size"
+                    type="number">
+                </lightning-input>
+            </template>
+
+        </div>
+
+    </lightning-card>
+</template>

@@ -1,0 +1,53 @@
+<template>
+    <lightning-card title="Student Form">
+
+        <div class="slds-p-around_medium">
+
+            <lightning-input
+                label="Name"
+                required
+                data-field="name">
+            </lightning-input>
+
+            <lightning-input
+                label="Age"
+                type="number"
+                data-field="age"
+                required
+                onchange={handleAgeChange}>
+            </lightning-input>
+
+            <lightning-input
+                label="Email"
+                type="email"
+                required
+                data-field="email">
+            </lightning-input>
+
+
+            <lightning-combobox
+                label="Course"
+                value={selectedCourse}
+                options={courseOptions}
+                onchange={handleCourseChange}>
+            </lightning-combobox>
+
+            <lightning-combobox
+                label="Subject"
+                value={selectedSubject}
+                options={subjectOptions}
+                onchange={handleSubjectChange}>
+            </lightning-combobox>
+            
+            <lightning-button
+                label="Submit"
+                variant="brand"
+                onclick={handleSubmit}>
+            </lightning-button>
+
+
+
+        </div>
+
+    </lightning-card>
+</template>

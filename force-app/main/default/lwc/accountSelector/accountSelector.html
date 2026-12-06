@@ -1,0 +1,19 @@
+<template>
+    <lightning-card title="Account Selector">
+
+        <template for:each={accounts} for:item="account">
+            <div key={account.Id} class="slds-p-around_small">
+
+                <span>{account.Name}</span>
+
+                <lightning-button
+                    label="Select"
+                    data-id={account.Id}
+                    onclick={handleSelect}>
+                </lightning-button>
+
+            </div>
+        </template>
+
+    </lightning-card>
+</template>

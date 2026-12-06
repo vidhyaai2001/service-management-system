@@ -1,0 +1,40 @@
+<template>
+ <lightning-card title="Parent">
+
+     <c-student-card>
+
+         <p slot="body">
+        Name: Vidhya
+    </p>
+
+    </c-student-card>
+    </lightning-card>
+    <!-- <lightning-card title="Account Search">
+
+        <lightning-input
+            label="Search Account"
+            onchange={handleChange}>
+        </lightning-input>
+
+        <lightning-button
+            label="Search"
+            onclick={handleSearch}>
+        </lightning-button>
+
+        <template for:each={accounts} for:item="account">
+            <p key={account.Id}>
+                {account.Name} - {account.Phone}
+            </p>
+        </template>
+
+        <template if:true={isLoading}>
+    <lightning-spinner
+        alternative-text="Searching...">
+    </lightning-spinner>
+</template>
+
+<template if:true={error}>
+    <p>Something went wrong.</p>
+</template>
+    </lightning-card> -->
+</template>

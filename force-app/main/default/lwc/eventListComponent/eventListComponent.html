@@ -1,0 +1,95 @@
+
+<!--
+    @description       : 
+    @author            : Amit Singh
+    @group             : 
+    @last modified on  : 09-14-2021
+    @last modified by  : Amit Singh
+    mainDiv eventDiv eventStyle 
+-->
+<template>
+    <lightning-card variant="Narrow" >
+        <!-- Upcoming Events -->
+        
+        <div class="slds-var-p-around_large slds-text-heading_large">Upcoming Events</div>
+        <hr/>
+        <lightning-layout vertical-align="center" multiple-rows>
+            <template if:true={upcomingEvents} for:each={upcomingEvents} for:item="event" for:index="index">
+                <lightning-layout-item key={event.Id} size="12" padding="around-small" small-device-size="12" medium-device-size="6" large-device-size="4" >
+                    <c-event-tile event={event} image-url={images.event} onselect={handleEventClick} ></c-event-tile>
+                </lightning-layout-item>
+            </template>
+        </lightning-layout>
+        <!-- Past Events -->
+        <hr/>
+        <div class="slds-var-p-around_large slds-text-heading_large">Past Events</div>
+        <lightning-layout multiple-rows>
+            <template if:true={pastEvents} for:each={pastEvents} for:item="event" for:index="index">
+                <lightning-layout-item key={event.Id} size="12" padding="around-small" small-device-size="12" medium-device-size="6" large-device-size="4" >
+                    <c-event-tile event={event} image-url={images.event} onselect={handleEventClick} ></c-event-tile>
+                </lightning-layout-item>
+            </template>
+        </lightning-layout>
+    </lightning-card>
+</template>
+
+
+<!-- <template>
+    <lightning-card variant="Narrow">
+        <div class="slds-text-heading_large">Upcoming Events</div>
+    <lightning-layout multiple-rows>
+            <template if:true={upcomingEvents} for:each={upcomingEvents} for:item="event" for:index="index">
+                <lightning-layout-item key={event.Id} size="12" padding="around-small" small-device-size="12" medium-device-size="6" large-device-size="4">
+                    <div class="slds-var-p-around_large custom-box">
+                        <p>{event.Name__c}</p>
+                        <p> <lightning-formatted-date-time 
+                          value={event.Start_DateTime__c}
+                          era="short"
+                          day="2-digit"
+                          month="short"
+                          year="2-digit"
+                          hour="numeric"
+                          weekday="long"
+                        ></lightning-formatted-date-time></p>
+                        <p>
+                            <lightning-formatted-rich-text
+                              value={event.Event_Detail__c} 
+                            ></lightning-formatted-rich-text>
+                        </p>
+                    </div>
+                </lightning-layout-item>
+           </template>
+       </lightning-layout>
+
+      
+           <div class = "slds-text-heading_large">Past Events</div>
+           <lightning-layout multiple-rows>
+            <template if:true={pastEvents} for:each={pastEvents} for:item="event" for:index="index">
+                <lightning-layout-item key={event.Id} size="12" padding="around-small" small-device-size="12" medium-device-size="6" large-device-size="4">
+                    <div class="slds-var-p-around_large custom-box">
+                        <p>{event.Name__c}</p>
+                        <p> <lightning-formatted-date-time 
+                          value={event.Start_DateTime__c}
+                          era="short"
+                          day="2-digit"
+                          month="short"
+                          year="2-digit"
+                          hour="numeric"
+                          weekday="long"
+                        ></lightning-formatted-date-time></p>
+                        <p>
+                            <lightning-formatted-rich-text
+                              value={event.Event_Detail__c} 
+                            ></lightning-formatted-rich-text>
+                        </p>
+                    </div>
+                </lightning-layout-item>
+           </template>
+           <template if:true={__error}>
+    <div class="slds-text-color_error slds-p-around_medium">
+        Error: {__error.body.message}
+    </div>
+</template>
+       </lightning-layout>
+    </lightning-card>
+</template> -->

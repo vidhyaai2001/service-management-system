@@ -1,0 +1,30 @@
+<template>
+    <lightning-card title="Selected Account">
+
+        <template if:true={accountRecord.data}>
+
+            <p class="slds-p-around_small">
+                Name:
+                {accountRecord.data.fields.Name.value}
+            </p>
+
+            <p class="slds-p-around_small">
+                Phone:
+                {accountRecord.data.fields.Phone.value}
+            </p>
+
+            <p class="slds-p-around_small">
+                Industry:
+                {accountRecord.data.fields.Industry.value}
+            </p>
+
+        </template>
+
+        <template if:false={accountRecord.data}>
+            <p class="slds-p-around_medium">
+                Select an Account
+            </p>
+        </template>
+
+    </lightning-card>
+</template>
